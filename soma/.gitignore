@@ -2,3 +2,4 @@ eng.so
 noise.npy
 fc_*.ttf
 __pycache__/
+!docs/*.jpg
