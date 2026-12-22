@@ -1,0 +1,8 @@
+*.so
+*.npz
+*.exr
+env/
+r[A-Z]/
+fotos/
+__pycache__/
+!docs/*.jpg
