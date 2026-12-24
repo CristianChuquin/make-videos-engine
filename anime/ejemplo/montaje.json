@@ -1,0 +1,1 @@
+{"tramos": [{"archivo": "c1.mp4", "ini": 0.2, "fin": 4.4, "dur": 4}, {"archivo": "c1.mp4", "ini": 5, "fin": 11}, {"archivo": "c2.mp4", "ini": 0.5, "fin": 8.5, "gan": 2, "filtro": "eq=saturation=1.05"}]}

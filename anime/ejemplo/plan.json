@@ -1,0 +1,389 @@
+{
+ "titulo": "La última campana",
+ "prueba": true,
+ "ratio": "16:9",
+ "fuente_letreros": "ReggaeOne",
+ "refs": [
+  {
+   "n": 1,
+   "archivo": "01.png",
+   "rol": "personaje",
+   "aporta": "Rin",
+   "ignorar": "fondo",
+   "aporta_en": "RIN: face, short copper hair, green scarf, brown coat",
+   "ignorar_en": "its background"
+  },
+  {
+   "n": 2,
+   "archivo": "02.png",
+   "rol": "lugar",
+   "aporta": "estación",
+   "ignorar": "personas",
+   "aporta_en": "the night train station: platform, clock, lamps",
+   "ignorar_en": "any person in it"
+  },
+  {
+   "n": 3,
+   "archivo": "03.png",
+   "rol": "objeto",
+   "aporta": "campana",
+   "ignorar": "mano",
+   "aporta_en": "the cracked brass bell",
+   "ignorar_en": "the hand holding it"
+  }
+ ],
+ "estilo_en": {
+  "Drawing": "thin clean line, two-tone hard shadow, painted backgrounds as in the references",
+  "Motion": "present-day high-budget anime film animation, not vintage, not limited: fluid drawings on every frame, real weight, stretched smears on fast action, follow-through in hair and scarf; nothing ever stands frozen. Speed ramps: slow, explosive burst, floating settle",
+  "Camera": "free virtual camera flying through a three-dimensional painted world, wide lens, strong parallax",
+  "Finish": "volumetric light, shallow focus, rim light, motion-blurred snow in front of and behind the characters"
+ },
+ "sonido_en": "no music; footsteps, wind, one bell",
+ "nunca_en": "static camera; retro cel look",
+ "clips": [
+  {
+   "id": 1,
+   "refs": [
+    1,
+    2
+   ],
+   "margen": 2,
+   "union": "salto de escala en silencio"
+  },
+  {
+   "id": 2,
+   "refs": [
+    1,
+    2,
+    3
+   ],
+   "margen": 1
+  }
+ ],
+ "planos": [
+  {
+   "id": 1,
+   "clip": 1,
+   "ini": 0,
+   "fin": 4,
+   "encuadre": "Plano general, andén vacío de noche",
+   "camara": "acerca",
+   "camara_txt": "Vuelo a ras del andén que frena junto a ella",
+   "luz": {
+    "color": "#4f7f96",
+    "es": "azul: soledad"
+   },
+   "refs": [
+    1,
+    2
+   ],
+   "composicion": [
+    {
+     "tipo": "ciudad",
+     "y": 0.6,
+     "color": "#22313c"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.76,
+     "color": "#2b3b46"
+    },
+    {
+     "tipo": "figura",
+     "x": 0.35,
+     "y": 0.86,
+     "h": 0.55,
+     "pose": "sentado",
+     "color": "#e0915a"
+    },
+    {
+     "tipo": "caja",
+     "x": 0.72,
+     "y": 0.4,
+     "w": 0.14,
+     "h": 0.2,
+     "color": "#ffe9a8"
+    }
+   ],
+   "accion": [
+    [
+     0,
+     "Rin espera sentada."
+    ],
+    [
+     2.5,
+     "Levanta la mirada."
+    ]
+   ],
+   "dialogo": [
+    {
+     "quien": "Rin",
+     "quien_en": "RIN",
+     "t": 2.6,
+     "dur": 1.2,
+     "ja": "まだかな…",
+     "kana": "まだかな",
+     "romaji": "mada kana…",
+     "es": "¿Faltará mucho?",
+     "tono": "bajito",
+     "tono_en": "barely audible"
+    }
+   ],
+   "letreros": [
+    {
+     "tipo": "emocion",
+     "ja": "しーん",
+     "romaji": "shiin",
+     "es": "silencio total",
+     "t": 0.6,
+     "dur": 1.6,
+     "x": 0.55,
+     "y": 0.3,
+     "tam": 0.12,
+     "color": "#dff3ff",
+     "efecto": "crece",
+     "vertical": false
+    }
+   ],
+   "sonido": [
+    [
+     0,
+     "viento"
+    ]
+   ],
+   "sonido_en": "wind",
+   "en": "The camera skims low along the empty platform of [ref2], snow streaming past the lens, and brakes beside RIN from [ref1], seated on the left, her scarf and hair stirring; then she lifts her eyes.",
+   "final": "Rin mira a la derecha",
+   "final_en": "Rin looking right, hands on lap"
+  },
+  {
+   "id": 2,
+   "clip": 1,
+   "ini": 4,
+   "fin": 7,
+   "encuadre": "Primerísimo plano del ojo",
+   "camara": "orbita",
+   "camara_txt": "Arco corto alrededor del ojo",
+   "luz": {
+    "color": "#d9486b",
+    "es": "rojo: susto"
+   },
+   "refs": [
+    1
+   ],
+   "composicion": [
+    {
+     "tipo": "ojo",
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.6,
+     "h": 0.36,
+     "color": "#3aa66a"
+    }
+   ],
+   "accion": [
+    [
+     4,
+     "El ojo se abre de golpe."
+    ]
+   ],
+   "letreros": [
+    {
+     "tipo": "color",
+     "ja": "覚醒",
+     "romaji": "kakusei",
+     "es": "despertar",
+     "t": 4.2,
+     "dur": 1.5,
+     "x": 0.86,
+     "y": 0.5,
+     "tam": 0.2,
+     "color": "#ff3b5c",
+     "efecto": "escribe",
+     "vertical": true
+    }
+   ],
+   "en": "Extreme close-up of RIN's eye snapping open, hair whipping across; the camera arcs around it with the lamps sliding behind.",
+   "final": "ojo abierto",
+   "final_en": "eye wide open"
+  },
+  {
+   "id": 3,
+   "clip": 1,
+   "ini": 7,
+   "fin": 10,
+   "encuadre": "Plano medio, corre",
+   "camara": "sigue",
+   "camara_txt": "Persecución a su altura, con pilares cruzando el lente",
+   "luz": {
+    "color": "#4f7f96",
+    "es": "azul"
+   },
+   "refs": [
+    1,
+    2
+   ],
+   "composicion": [
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "color": "#2b3b46"
+    },
+    {
+     "tipo": "velocidad",
+     "x": 0.5,
+     "y": 0.5,
+     "color": "#cfe6f2"
+    },
+    {
+     "tipo": "figura",
+     "x": 0.5,
+     "y": 0.9,
+     "h": 0.75,
+     "pose": "corre",
+     "color": "#e0915a"
+    }
+   ],
+   "accion": [
+    [
+     7,
+     "Rin corre."
+    ]
+   ],
+   "dialogo": [
+    {
+     "quien": "Rin",
+     "quien_en": "RIN",
+     "t": 7.4,
+     "dur": 1.6,
+     "ja": "待って!行かないで!",
+     "kana": "まっていかないで",
+     "romaji": "matte! ikanaide!",
+     "es": "¡Espera! ¡No te vayas!",
+     "tono": "sin aire",
+     "tono_en": "breathless, breaking"
+    }
+   ],
+   "letreros": [
+    {
+     "tipo": "sfx",
+     "ja": "ダダダッ",
+     "romaji": "dadada",
+     "es": "pasos corriendo",
+     "t": 7.1,
+     "dur": 2.4,
+     "x": 0.75,
+     "y": 0.22,
+     "tam": 0.17,
+     "giro": -10,
+     "color": "#ffd400",
+     "efecto": "tiembla"
+    }
+   ],
+   "en": "The camera chases RIN as she sprints along the platform of [ref2], pillars whipping past the lens, scarf lashing behind her.",
+   "final": "sale por la derecha",
+   "final_en": "Rin exits frame right"
+  },
+  {
+   "id": 4,
+   "clip": 2,
+   "ini": 10,
+   "fin": 13,
+   "encuadre": "Macro de la campana",
+   "camara": "orbita",
+   "camara_txt": "Rodea la campana",
+   "luz": {
+    "color": "#e8a93c",
+    "es": "dorado: esperanza"
+   },
+   "refs": [
+    3
+   ],
+   "composicion": [
+    {
+     "tipo": "circulo",
+     "x": 0.5,
+     "y": 0.45,
+     "w": 0.26,
+     "h": 0.5,
+     "color": "#c58a2a"
+    },
+    {
+     "tipo": "mano",
+     "x": 0.75,
+     "y": 0.6,
+     "h": 0.4,
+     "mira": "izq",
+     "color": "#e8e4da"
+    }
+   ],
+   "accion": [
+    [
+     10,
+     "La mano toca la campana."
+    ],
+    [
+     11,
+     "Suena."
+    ]
+   ],
+   "letreros": [
+    {
+     "tipo": "sfx",
+     "ja": "ゴーン",
+     "romaji": "goon",
+     "es": "campanada",
+     "t": 11,
+     "dur": 1.6,
+     "x": 0.3,
+     "y": 0.25,
+     "tam": 0.24,
+     "giro": 8,
+     "color": "#ffffff",
+     "borde": "#7a2c00",
+     "efecto": "golpe"
+    }
+   ],
+   "en": "Macro of [ref3]: the camera circles the bell as a gloved finger taps it; the ring shakes snow off the metal towards the lens.",
+   "sonido_en": "one deep bell",
+   "final": "la campana vibra",
+   "final_en": "the bell still vibrating"
+  },
+  {
+   "id": 5,
+   "clip": 2,
+   "ini": 13,
+   "fin": 18,
+   "encuadre": "Busto de Rin, sonríe",
+   "camara": "aleja",
+   "camara_txt": "Se aleja en arco mientras la nieve cruza",
+   "luz": {
+    "color": "#e8a93c",
+    "es": "dorado"
+   },
+   "refs": [
+    1,
+    2
+   ],
+   "composicion": [
+    {
+     "tipo": "figura",
+     "x": 0.5,
+     "y": 1.0,
+     "h": 0.85,
+     "pose": "busto",
+     "color": "#e0915a"
+    }
+   ],
+   "accion": [
+    [
+     13,
+     "Rin sonríe."
+    ]
+   ],
+   "en": "Close-up of RIN from [ref1] smiling, three-quarter view, hair and scarf drifting; the camera pulls back in a slow arc through the snow.",
+   "final": "sonrisa",
+   "final_en": "soft smile held"
+  }
+ ]
+}
