@@ -1,4 +1,4 @@
-# anime · v1.5
+# anime · v1.6
 
 Dos motores para hacer un anime corto (60 a 120 s) con un modelo de video, desde la idea hasta el archivo final:
 
@@ -51,7 +51,19 @@ python3 post/hacer.py tira   final.mp4 tira.jpg 24-60               # revisar ca
 | `petalos`, `motas` | partículas delante y detrás |
 | `acabado` | color por tramo, halo, viñeta, grano y textura de papel |
 
-`post/ejemplo_festival.py` es la postproducción completa de un video real, para copiar recetas (el video no se incluye).
+`post/ejemplo_festival.py` y `post/ejemplo_letreros.py` son la postproducción completa de un video real, para copiar recetas (el video no se incluye).
+
+### Letras que actúan
+
+![Las quince actuaciones](post/referencia_actos.jpg)
+
+`post/actos.py` trae 15 formas de que una palabra llegue, viva y se vaya según lo que significa: `escribe`, `vuelo`, `reverso`, `cambia`, `golpe`, `salta`, `aspira`, `brota`, `mirada`, `late`, `ondula`, `despega`, `rompe`, `parte` y `murmullo`. `post/vivas.py` es el motor: cada letra es una pieza suelta con peso, giro 3D, deformación y desenfoque de movimiento.
+
+```python
+import actos as A
+fr=A.parte(fr,t,A.fila('声',540,760,620)[0],a=5.0,ta=5.8,te=6.6,ang=-.3)      # se escribe, el tajo la cruza, resbala y cae
+fr=A.vuelo(fr,t,A.col('秋の風',540,200,300),a=2.0,b=3.4,que=[suelta(hoja)])     # hojas que se vuelven letras
+```
 
 ### Logotipo
 
