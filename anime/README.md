@@ -1,4 +1,4 @@
-# anime · v1.4
+# anime · v1.5
 
 Dos motores para hacer un anime corto (60 a 120 s) con un modelo de video, desde la idea hasta el archivo final:
 
@@ -30,7 +30,8 @@ python3 anime.py montar   ejemplo/plan.json base.mp4 ejemplo/montaje.json   # co
 ```bash
 python3 post/hacer.py preparar
 python3 post/hacer.py golpes base.mp4                               # cortes y golpes reales
-cp post/plantilla.py escenas.py                                     # cuatro recetas; un bloque por plano
+cp post/plantilla.py escenas.py                                     # cinco recetas; un bloque por plano
+python3 post/hacer.py cola   base.mp4 base2.mov 7                   # alarga el final para el logotipo; desde aqui se usa base2.mov
 python3 post/hacer.py ver    escenas.py base.mp4 hoja.jpg 1.2,3.8   # cuadros terminados
 python3 post/hacer.py sonido escenas.py base.mp4 mezcla.wav
 python3 post/hacer.py film   escenas.py base.mp4 final.mp4 mezcla.wav
@@ -51,6 +52,22 @@ python3 post/hacer.py tira   final.mp4 tira.jpg 24-60               # revisar ca
 | `acabado` | color por tramo, halo, viñeta, grano y textura de papel |
 
 `post/ejemplo_festival.py` es la postproducción completa de un video real, para copiar recetas (el video no se incluye).
+
+### Logotipo
+
+![Logotipos hechos con rotulo.py](post/referencia_logo.jpg)
+
+`post/rotulo.py` dibuja el nombre de la serie como un logotipo: letras macizas propias (A-Z, Ñ, tildes, cifras), encajadas por su silueta, con contornos, volumen, una figura en el lugar de una letra y una cinta con el titulo japones. Cada letra entra como lo que dice el nombre: `petalo`, `hoja`, `pluma`, `copo`, `brasa`, `golpe` o `tinta`.
+
+```bash
+python3 post/rotulo.py "LUNA,ROTA" 壊れた月 pluma "#3c6ee0" 1,1:luna hoja.jpg 1080x1920
+```
+
+```python
+from rotulo import Rotulo
+LOGO=Rotulo(['LUNA','ROTA'],japones='壊れた月',simbolo=(1,1,'luna'),entrada='pluma',color='#3c6ee0')
+fr,z,dx,dy,giro,ab=LOGO.cuadro(fr,t,A)      # A = segundo en que empieza
+```
 
 **Seguridad visual:** no pases de dos golpes con fotogramas de impacto por segundo.
 

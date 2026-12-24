@@ -1,6 +1,7 @@
 """postproduccion de anime. Uso (escenas.py = tu archivo, base.mov = montaje sin letras):
  python3 hacer.py preparar
  python3 hacer.py golpes base.mov                                   cortes y golpes reales, de imagen y de sonido
+ python3 hacer.py cola   base.mov base2.mov 7                       alarga el ultimo plano, en silencio, para el logotipo
  python3 hacer.py ver    escenas.py base.mov hoja.jpg 2.3,7.9,15.2 [columnas] [ancho]    cuadros sueltos ya terminados
  python3 hacer.py sonido escenas.py base.mov mezcla.wav
  python3 hacer.py film   escenas.py base.mov final.mp4 [mezcla.wav]  render por partes; si se corta, repite la orden y sigue
@@ -9,7 +10,7 @@ import sys,os,subprocess,time,glob
 A=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,A)
 def info(f):
     r=subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-count_packets','-show_entries','stream=width,height,avg_frame_rate,nb_read_packets','-of','default=nw=1:nk=1',f],capture_output=True,text=True,check=True).stdout.split(); a,b=map(int,r[2].split('/')); return int(r[0]),int(r[1]),a/b,int(r[3])
-def entorno(b): w,h,f,n=info(b); os.environ['POST_TAM']=f'{w}x{h}'; os.environ['POST_FPS']=str(f); return n
+def entorno(b): w,h,f,n=info(b); os.environ['POST_TAM']=f'{w}x{h}'; os.environ['POST_FPS']=str(f); os.environ['POST_BASE']=os.path.abspath(b); return n
 def escenas(p): import importlib.util as u; sys.path.insert(0,os.path.dirname(os.path.abspath(p))); s=u.spec_from_file_location('escenas_',p); m=u.module_from_spec(s); s.loader.exec_module(m); return m
 def preparar():
     try: import numpy,scipy,cv2,cairo,fontTools
@@ -31,6 +32,8 @@ def golpes(b):
         if all(abs(i-j)>12 for j in o): o.append(i)
         if len(o)>=40: break
     print('ataques de sonido (segundo, subida en dB):',', '.join(f'{(i+3)*.02:.2f} +{d[i]:.0f}' for i in sorted(o)))
+def cola(b,out,seg):
+    w,h,f,n=info(b); s=float(seg); subprocess.run(['ffmpeg','-v','error','-y','-i',b,'-filter_complex',f'[0:v]tpad=stop_mode=clone:stop_duration={s}[v];[0:a]apad=pad_dur={s}[a]','-map','[v]','-map','[a]','-t',str(n/f+s),'-c:v','libx264','-preset','medium','-crf','10','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','pcm_s16le',out],check=True); a=info(out); print(f'{out}: {a[3]} fotogramas, {a[3]/a[2]:.2f} s; el logotipo puede empezar en A={n/f-1.5:.2f}')
 def ver(p,b,out,T,col=8,w=250):
     entorno(b); E=escenas(p); import cv2; from post import parada,FPS; v=cv2.VideoCapture(b); L=[]; q=time.time()
     for x in T.split(','): n=round(float(x)*FPS); v.set(1,parada(n,getattr(E,'PARADAS',[]))); f=E.cuadro(v.read()[1],n); L.append(rotulo(cv2,cv2.resize(f,(int(w),int(int(w)*f.shape[0]/f.shape[1])),interpolation=3),f'{n/FPS:.2f}'))
@@ -56,7 +59,7 @@ def film(p,b,out,wav=None):
         if mal: sys.exit('ERROR: mira el fallo de arriba')
         if pend and not run and time.time()-t0>=400: sys.exit(f'SIGUE: faltan {len(pend)} partes; repite la misma orden')
     open(d+'/l.txt','w').write(''.join(f"file '{os.path.abspath(x[2])}'\n" for x in q)); c=['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',d+'/l.txt']+(['-i',wav] if wav else ['-i',b])
-    subprocess.run(c+['-map','0:v','-map','1:a?','-c:v','libx264','-preset','medium','-b:v','17M','-maxrate','26M','-bufsize','34M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart',out],check=True); w,h,f,n=info(out); print(f'{out}: {n} fotogramas de {N}, {w}x{h}, {os.path.getsize(out)/1e6:.0f} MB', 'OK' if n==N else 'REVISA')
+    subprocess.run(c+['-map','0:v','-map','1:a?','-c:v','libx264','-preset','medium','-b:v','17M','-maxrate','26M','-bufsize','34M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-af','apad','-shortest','-movflags','+faststart',out],check=True); w,h,f,n=info(out); print(f'{out}: {n} fotogramas de {N}, {w}x{h}, {os.path.getsize(out)/1e6:.0f} MB', 'OK' if n==N else 'REVISA')
 def tira(f,out,R):
     import cv2; w,h,_,_=info(f); v=cv2.VideoCapture(f); L=[]; W=134 if h>w else 240
     for r in R.split(','):
@@ -67,5 +70,5 @@ if __name__=='__main__':
     if len(sys.argv)<2: sys.exit(__doc__)
     preparar(); o,*r=sys.argv[1:]
     if o=='sonido': p,b,out=r; entorno(b); E=escenas(p); from sonido import mezcla; mezcla(b,out,getattr(E,'SONIDO',{}))
-    elif o!='preparar': dict(golpes=golpes,ver=ver,parte=parte,film=film,tira=tira)[o](*r)
+    elif o!='preparar': dict(golpes=golpes,cola=cola,ver=ver,parte=parte,film=film,tira=tira)[o](*r)
     else: import post; print('postproduccion lista')

@@ -16,7 +16,7 @@ Lo creó Cristian Chuquín para su pipeline de videos académicos (matemática, 
 | `shared/sync.py` | Re-cronometra cada tramo del video mudo entre anclas para que dure exactamente lo que su tramo de voz (cámara lenta ≤ ×3, aceleración ≤ ×2). |
 | `soma/` | **Motor de biología viva**: células translúcidas que se dividen, se funden y mueren, texto con efectos y 45 piezas listas, renderizado en C sin GPU. Es el estilo actual de los videos de biología. Tiene su propio [README](soma/README.md). |
 | `make-video-experimental-blender/` | **Cómo funciona un objeto, en Blender**: máquinas modeladas por código con medidas y física reales, ropa simulada, capas y contadores en vivo. Trae un video completo de ejemplo (una lavadora). Tiene su propio [README](make-video-experimental-blender/README.md). |
-| `anime/` | **Anime corto con postproducción**: plan, storyboard, prompts y montaje para clips de Kling, y letras japonesas pintadas a pincel dentro de la escena, con papel encerado, impactos, color y sonido. Tiene su propio [README](anime/README.md). |
+| `anime/` | **Anime corto con postproducción**: plan, storyboard, prompts y montaje para clips de Kling, y letras japonesas pintadas a pincel dentro de la escena, con papel encerado, impactos, color, sonido y un logotipo animado para el titulo. Tiene su propio [README](anime/README.md). |
 | `slides-codigo/` | Diapositivas vivas por código: un clip de 12 s a 2K por slide, montado en un PPTX que arranca solo y se congela en la slide terminada. Tiene su propio [README](slides-codigo/README.md). |
 
 Los comentarios del código están en español.

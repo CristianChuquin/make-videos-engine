@@ -187,12 +187,39 @@ def _petalo(i,bl):
     g=cairo.LinearGradient(-90,-120,60,130); g.add_color_stop_rgb(0,.95,.13,.10); g.add_color_stop_rgb(.55,.80,.05,.06); g.add_color_stop_rgb(1,.36,.01,.05); c.set_source(g); c.fill(); c.set_line_width(3); c.set_source_rgba(.25,0,.03,.55)
     for j in range(5): c.move_to(0,112); c.curve_to(-60+30*j,30,-80+40*j,-40,-85+42*j+r(9+j)*16,-98); c.stroke()
     s.flush(); a=np.frombuffer(s.get_data(),np.uint8).reshape(n,n,4).copy(); return cv2.GaussianBlur(a,(0,0),bl) if bl>.4 else a
-def petalos(fr,t,L,op=1.):
+petalo=_petalo
+def _obj(fn):
+    """lo que flota en la historia: 420x420, centrado. fn(c, r) dibuja; r(j) es azar de -.5 a .5"""
+    @functools.lru_cache(None)
+    def f(i,bl):
+        n=420; s=cairo.ImageSurface(cairo.FORMAT_ARGB32,n,n); c=cairo.Context(s); c.translate(n/2,n/2); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); fn(c,lambda j:h1(i,j)-.5); s.flush(); a=np.frombuffer(s.get_data(),np.uint8).reshape(n,n,4).copy(); return cv2.GaussianBlur(a,(0,0),bl) if bl>.4 else a
+    return f
+def _hoja(c,r):
+    b=(.93,.42,.08) if r(1)>.12 else (.86,.20,.07) if r(1)>-.2 else (.92,.66,.14); c.move_to(0,150); c.curve_to(-120+r(2)*40,80,-110+r(3)*30,-50,6,-160); c.curve_to(120+r(4)*30,-40,112+r(5)*40,84,0,150); c.set_source_rgb(*b); c.fill_preserve(); c.save(); c.clip(); c.set_source_rgba(b[0]*.55,b[1]*.35,.04,.75); c.move_to(2,-170); c.line_to(220,-170); c.line_to(220,170); c.line_to(0,170); c.curve_to(14,60,-8,-40,2,-170); c.fill(); c.restore(); c.set_source_rgba(.28,.07,.03,.9); c.set_line_width(5); c.move_to(4,-150); c.curve_to(-8,-40,12,60,-6,186); c.stroke(); c.set_line_width(3)
+    for j in range(5): y=-92+44*j; [(c.move_to(0,y+26),c.curve_to(k*24,y+8,k*44,y-4,k*(74-6*abs(j-2)),y-26),c.stroke()) for k in (-1,1)]
+def _pluma(c,r):
+    k=r(1)*.5; c.move_to(0,190); c.curve_to(-30,120,-88,60,-74,-60); c.curve_to(-66,-130,-20,-176,22,-190); c.curve_to(70,-120,74,-20,52,60); c.curve_to(40,110,16,140,0,190); c.set_source_rgb(.95+k*.08,.95,.99); c.fill_preserve(); c.save(); c.clip(); c.set_source_rgba(.52,.56,.78,.6); c.move_to(20,-200); c.curve_to(0,-60,4,60,0,200); c.line_to(140,200); c.line_to(140,-200); c.fill(); c.set_source_rgba(.44,.48,.68,.55); c.set_line_width(2)
+    for j in range(17): y=-150+18*j; [(c.move_to(4,y+34),c.curve_to(q*26,y+14,q*50,y+2,q*92,y-12),c.stroke()) for q in (-1,1)]
+    c.restore(); c.set_source_rgb(.36,.34,.50); c.set_line_width(5); c.move_to(18,-176); c.curve_to(-4,-60,6,60,0,204); c.stroke(); c.set_operator(cairo.OPERATOR_CLEAR); c.set_line_width(7)
+    for y,q in ((-20+r(3)*60,-1),(70+r(4)*50,1)): c.move_to(q*100,y-22); c.line_to(q*26,y+10); c.stroke()
+def _copo(c,r):
+    c.set_source_rgb(.90,.96,1.)
+    for i in range(6):
+        c.save(); c.rotate(i*math.pi/3); c.set_line_width(15); c.move_to(0,0); c.line_to(0,-168); c.stroke(); c.set_line_width(11)
+        for y,l in ((-60,40+r(1)*20),(-104,54+r(2)*20),(-140,26)): [(c.move_to(0,y),c.line_to(k*l,y-l*.75),c.stroke()) for k in (-1,1)]
+        c.restore()
+    c.arc(0,0,26,0,math.tau); c.fill()
+def _brasa(c,r):
+    g=cairo.RadialGradient(0,20,4,0,0,190)
+    for u,q in ((0,(1,.95,.70,1)),(.20,(1,.72,.22,1)),(.42,(1,.34,.06,.85)),(.7,(.8,.10,.02,.28)),(1,(.5,.02,0,0))): g.add_color_stop_rgba(u,*q)
+    c.move_to(0,130); c.curve_to(-120+r(1)*50,100,-96+r(2)*40,-20,-34+r(3)*40,-64); c.curve_to(-30,-110,6,-150,20+r(4)*40,-186); c.curve_to(26,-110,110+r(5)*30,-40,92,40); c.curve_to(84,104,50,130,0,130); c.set_source(g); c.fill()
+hoja,pluma,copo,brasa=map(_obj,(_hoja,_pluma,_copo,_brasa))
+def petalos(fr,t,L,op=1.,que=_petalo):
     """L: (t0,dur,x0,y0,x1,y1,tam,desenfoque,semilla)"""
     for t0,d,x0,y0,x1,y1,z,bl,sd in L:
         u=(t-t0)/d
         if not 0<u<1: continue
-        im=_petalo(sd%7,bl); a=sd*1.7+t*(2.2+h1(sd,2)*2.5); fl=.25+.75*abs(math.cos(t*(2.6+h1(sd,4)*2)+sd)); x=lerp(x0,x1,u)*W+math.sin(t*2.3+sd)*46; y=lerp(y0,y1,u)*H+math.cos(t*1.9+sd)*30; s=z/250; R=np.array([[math.cos(a)*s*fl,-math.sin(a)*s],[math.sin(a)*s*fl,math.cos(a)*s]]); M=np.c_[R,np.array([x,y])-R@np.array([210,210])]
+        im=que(sd%7,bl); a=sd*1.7+t*(2.2+h1(sd,2)*2.5); fl=.25+.75*abs(math.cos(t*(2.6+h1(sd,4)*2)+sd)); x=lerp(x0,x1,u)*W+math.sin(t*2.3+sd)*46; y=lerp(y0,y1,u)*H+math.cos(t*1.9+sd)*30; s=z/250; R=np.array([[math.cos(a)*s*fl,-math.sin(a)*s],[math.sin(a)*s*fl,math.cos(a)*s]]); M=np.c_[R,np.array([x,y])-R@np.array([210,210])]
         r=int(z*1.15)+8; X0,Y0,X1,Y1=max(0,int(x)-r),max(0,int(y)-r),min(W,int(x)+r),min(H,int(y)+r)
         if X1-X0<3 or Y1-Y0<3: continue
         M[:,2]-=(X0,Y0); p=cv2.warpAffine(im,M,(X1-X0,Y1-Y0),flags=cv2.INTER_LINEAR if s>.6 else cv2.INTER_AREA).astype(np.float32); k=op*min(1,u*6,(1-u)*6); q=fr[Y0:Y1,X0:X1]; q[:]=np.clip(q*(1-p[...,3:]/255*k)+p[...,:3]*k,0,255).astype(np.uint8)

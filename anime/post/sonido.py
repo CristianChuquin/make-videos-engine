@@ -17,7 +17,7 @@ def mezcla(base,out,S):
     def pon(x,t,g,pan=0.):
         i=max(0,int(t*SR)); x=x/(np.abs(x).max()+1e-9)*db(g); x=x[:len(F)-i]; F[i:i+len(x),0]+=x*min(1,1-pan); F[i:i+len(x),1]+=x*min(1,1+pan)
     for q in S.get('golpes',[]): pon(taiko(*q[2:]),q[0],q[1])
-    for i,q in enumerate(S.get('aire',[])): pon(aire(q[1]),q[0],q[2],.25*(-1)**i)
+    for i,q in enumerate(S.get('aire',[])): pon(aire(q[1],*q[3:]),q[0],q[2],.25*(-1)**i)
     for q in S.get('sube',[]): pon(aire(q[1],180,3400,.985),q[0],q[2])
     for t in S.get('tajos',[]): pon(aire(.2,1500,5200,.35),t-.07,-17)
     for q in S.get('pincel',[]): pon(pincel(q[1]),q[0]+.03,q[2] if len(q)>2 else -25,rs.uniform(-.3,.3))
