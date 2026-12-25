@@ -1,0 +1,6 @@
+!docs/*.jpg
+pesos_x4.*
+*.npy
+*.zip
+t_*.png
+tex/
